@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday Sakshi 🎂</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- INTRO GIFT OVERLAY -->
+<div class="intro" id="intro">
+  <div class="intro-inner">
+    <p class="intro-eyebrow">a surprise is waiting</p>
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open your gift">
+      <div class="gift-lid">
+        <div class="gift-bow"></div>
+      </div>
+      <div class="gift-box">
+        <div class="gift-ribbon-v"></div>
+      </div>
+      <div class="gift-glow"></div>
+    </div>
+    <p class="intro-hint">tap to unwrap 🎁</p>
+  </div>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+<div class="stars" id="stars"></div>
+<div class="shooting-stars" id="shooting-stars"></div>
+<div class="balloons" id="balloons"></div>
+<div class="lanterns" id="lanterns"></div>
+<div class="cursor-trail" id="cursor-trail"></div>
+
+<button id="sound-toggle" class="sound-toggle" aria-label="Toggle music">
+  <span class="sound-icon">🔈</span>
+</button>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <p class="eyebrow">A little something for</p>
+  <h1 class="hero-title">
+    <span class="line">Happy Birthday</span>
+    <span class="line name">Sakshi<span class="sparkle">✨</span></span>
+  </h1>
+  <p class="hero-date">22nd July</p>
+  <button class="scroll-cta" id="scroll-cta">
+    <span>Begin the celebration</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="countdown-section" id="countdown-section">
+  <h2 class="section-title">Counting down to your big day</h2>
+  <p class="section-sub" id="countdown-sub">the celebration begins in…</p>
+  <div class="countdown-grid" id="countdown-grid">
+    <div class="count-tile"><span class="count-num" id="cd-days">00</span><span class="count-label">days</span></div>
+    <div class="count-tile"><span class="count-num" id="cd-hours">00</span><span class="count-label">hours</span></div>
+    <div class="count-tile"><span class="count-num" id="cd-mins">00</span><span class="count-label">minutes</span></div>
+    <div class="count-tile"><span class="count-num" id="cd-secs">00</span><span class="count-label">seconds</span></div>
+  </div>
+  <div class="countdown-done" id="countdown-done">
+    <p class="countdown-done-big">🎉 It's officially your day, Sakshi! 🎉</p>
+    <p class="countdown-done-sub">let the celebration begin</p>
+  </div>
+</section>
+
+<!-- CAKE -->
+<section class="cake-section" id="cake-section">
+  <h2 class="section-title">Make a wish, blow out the candles 🕯️</h2>
+  <p class="section-sub" id="cake-hint">touch each flame to blow it out</p>
+
+  <div class="cake-stage">
+    <div class="cake" id="cake">
+      <div class="candles" id="candles"></div>
+      <div class="cake-plate"></div>
+      <div class="cake-top">
+        <div class="drip drip1"></div>
+        <div class="drip drip2"></div>
+        <div class="drip drip3"></div>
+        <div class="drip drip4"></div>
+        <div class="sprinkle s1"></div>
+        <div class="sprinkle s2"></div>
+        <div class="sprinkle s3"></div>
+        <div class="sprinkle s4"></div>
+        <div class="sprinkle s5"></div>
+        <div class="sprinkle s6"></div>
+      </div>
+      <div class="cake-tier tier2"></div>
+      <div class="cake-tier tier1"></div>
+      <div class="cake-base-shadow"></div>
+    </div>
+  </div>
+
+  <div class="wish-reveal" id="wish-reveal">
+    <p>🎉 Your wish is on its way, Sakshi 🎉</p>
+    <button class="relight-btn" id="relight-btn">Relight candles</button>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery-section">
+  <h2 class="section-title">Moments with you</h2>
+  <p class="section-sub">every one of these is a favorite</p>
+
+  <div class="carousel" id="carousel">
+    <div class="carousel-track" id="carousel-track">
+      <!-- slides injected by JS -->
+    </div>
+    <button class="carousel-arrow prev" id="carousel-prev" aria-label="Previous photo">‹</button>
+    <button class="carousel-arrow next" id="carousel-next" aria-label="Next photo">›</button>
+    <div class="carousel-dots" id="carousel-dots"></div>
+  </div>
+  <p class="carousel-empty" id="carousel-empty">Photos will appear here ✨</p>
+
+  <h3 class="album-title">The whole album 📸</h3>
+  <p class="section-sub">tap any photo to open it</p>
+  <div class="album-grid" id="album-grid">
+    <!-- polaroids injected by JS -->
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+  <button class="lightbox-arrow prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+  <figure class="lightbox-figure">
+    <img id="lightbox-img" alt="Sakshi">
+    <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+  </figure>
+  <button class="lightbox-arrow next" id="lightbox-next" aria-label="Next photo">›</button>
+</div>
+
+<!-- REASONS -->
+<section class="reasons-section" id="reasons-section">
+  <h2 class="section-title">A few reasons you're wonderful</h2>
+  <p class="section-sub">tap a card to flip it 💫</p>
+  <div class="reasons-grid" id="reasons-grid">
+    <!-- cards injected by JS -->
+  </div>
+</section>
+
+<!-- WISH LANTERNS -->
+<section class="lantern-section" id="lantern-section">
+  <h2 class="section-title">Send a wish into the sky</h2>
+  <p class="section-sub">write a wish and release a lantern 🏮</p>
+  <div class="lantern-form">
+    <input type="text" id="wish-input" maxlength="60" placeholder="I wish you..." aria-label="Your wish">
+    <button id="wish-release" class="wish-release-btn">Release 🏮</button>
+  </div>
+  <p class="lantern-note" id="lantern-note"></p>
+</section>
+
+<!-- MESSAGE -->
+<section class="message-section" id="message-section">
+  <div class="envelope" id="envelope">
+    <div class="envelope-flap"></div>
+    <div class="envelope-body">
+      <span class="envelope-seal">💌</span>
+    </div>
+  </div>
+  <p class="section-sub">tap the envelope</p>
+
+  <div class="letter" id="letter">
+    <h3>Dear Sakshi,</h3>
+    <p id="letter-text">Happy Birthday to someone incredibly special. Here's to another year of your beautiful smile, your kindness, and all the wonderful memories still waiting to happen. May this year bring you everything you wish for and more.</p>
+    <p class="letter-signoff">With so much love, <br>always. 🎂💛</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>made with 💛 for Sakshi</p>
+</footer>
+
+<script src="images-data.js"></script>
+<script src="audio.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
